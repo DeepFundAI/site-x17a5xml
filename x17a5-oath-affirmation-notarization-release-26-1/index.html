@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Form X-17A-5 Oath, Affirmation &amp; Release 26.1 XML Rules</title>
+  <meta name="description" content="Verify Form X-17A-5 Part III oathSignature fields, March 2026 Release 26.1 optional confirmNotarizedFlag, and broker-dealer vs. SBSD filing rules.">
+  <link rel="canonical" href="https://x17a5xml.deepfundai.com/x17a5-oath-affirmation-notarization-release-26-1/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Form X-17A-5 Oath, Affirmation &amp; Release 26.1 XML Rules">
+  <meta property="og:description" content="Verify Form X-17A-5 Part III oathSignature fields, March 2026 Release 26.1 optional confirmNotarizedFlag, and broker-dealer vs. SBSD filing rules.">
+  <meta property="og:url" content="https://x17a5xml.deepfundai.com/x17a5-oath-affirmation-notarization-release-26-1/">
+  <meta property="og:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Form X-17A-5 Oath, Affirmation &amp; Release 26.1 XML Rules">
+  <meta name="twitter:description" content="Verify Form X-17A-5 Part III oathSignature fields, March 2026 Release 26.1 optional confirmNotarizedFlag, and broker-dealer vs. SBSD filing rules.">
+  <meta name="twitter:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='16' fill='%23ffffff'%3E17A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">17A5</span><span>X17A5XML Local</span><span class="brand-sub">SEC v10 / Rel 26.1</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Errors</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with the U.S. SEC, EDGAR, FINRA, or PCAOB. Reflects EDGAR X-17A-5 XML Technical Specification Version 10 (March 2026 · EDGAR Release 26.1). Always run an EDGAR TEST submission before LIVE filing.
+    </div>
+
+    <section class="seo-hero">
+      <h1>Form X-17A-5 Part III Oath, Affirmation &amp; Release 26.1 XML Rules</h1>
+      <p>Effective <strong>March 16, 2026 (EDGAR Release 26.1 · Tech Spec Version 10)</strong>, the SEC updated Section 3.4 so <code>&lt;confirmNotarizedFlag&gt;</code> inside <code>&lt;oathSignature&gt;</code> is now <strong>optional</strong> — aligning XML validation with modernized electronic signing workflows.</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Mandatory vs. Optional Child Elements of <code>&lt;oathSignature&gt;</code></h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>XML Element</th><th>Max Len / Type</th><th>Rule (X-17A-5 &amp; /A)</th><th>Practical Check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>signPersonName</code></td><td>150 chars</td><td>Mandatory (when block present)</td><td>Stored case-sensitively by EDGAR; must be officer/partner</td></tr>
+          <tr><td><code>entityName</code></td><td>150 chars</td><td>Mandatory</td><td>Exact legal name of broker-dealer or registrant</td></tr>
+          <tr><td><code>signDate</code></td><td><code>MM-DD-YYYY</code></td><td>Mandatory</td><td>Hyphenated date; blank date triggers SUSPENDED</td></tr>
+          <tr><td><code>explanation</code></td><td>1,000 chars</td><td>Optional</td><td>Optional qualifier or oath note; omitted when empty</td></tr>
+          <tr><td><code>signature</code> / <code>oathTitle</code></td><td>150 / 100 chars</td><td>Mandatory</td><td>Typed electronic signature and officer title (e.g., FinOp/CFO)</td></tr>
+          <tr><td><code>confirmNotarizedFlag</code></td><td><code>Y</code> or <code>N</code></td><td><strong>Optional (Release 26.1)</strong></td><td>Omit cleanly if not applicable; never emit empty tag</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Registrant Type &amp; Conditional Block Consistency</h2>
+      <ul>
+        <li><strong>Broker-Dealer vs. SBSD/MSBSP</strong>: Set <code>&lt;typeOfBDRegistrant&gt;Broker-dealer&lt;/typeOfBDRegistrant&gt;</code> (plus optional <code>&lt;subTypeOfBDRegistrant&gt;OTC derivatives dealer&lt;/subTypeOfBDRegistrant&gt;</code>) or <code>&lt;typeOfSDRegistrant&gt;</code> (<code>Security-based swap dealer</code> / <code>Major security-based swap participant</code>).</li>
+        <li><strong>Substituted Compliance Exact Enum</strong>: When <code>&lt;subTypeOfSDRegistrant&gt;</code> applies, the XSD requires <code>Filing pursuant to a Commission substituted compliance order</code> (with <em>no</em> trailing period, unlike the narrative PDF typo).</li>
+        <li><strong>Clean Toggle Discipline</strong>: When switching between <code>X-17A-5</code> and <code>X-17A-5/A</code> or omitting <code>&lt;oathSignature&gt;</code>, clear stale child fields so EDGAR never sees orphaned elements that trigger conditional-mandatory suspensions.</li>
+      </ul>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Verify Oath Block Offline</a>
+        <a class="btn btn-secondary" href="../pcaob-cpa-x17a5-batch-csv-to-xml/">PCAOB Batch CSV Guide</a>
+        <a class="btn btn-secondary" href="../rule-17a-5-e3-public-vs-confidential-split/">Public vs Confidential Split</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline SEC Utilities">
+      <h2>Related Offline SEC EDGAR Utilities</h2>
+      <p>Explore sister browser-local SEC compliance tools: <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a> (Form 24F-2NT) and <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a> (Form N-PX).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">X17A5XML Workbench</a>
+      <a href="../pcaob-cpa-x17a5-batch-csv-to-xml/">Batch CSV Guide</a>
+      <a href="../rule-17a-5-e3-public-vs-confidential-split/">Public vs Confidential</a>
+      <a href="../x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Errors</a>
+      <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a>
+      <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with SEC, EDGAR, FINRA, or PCAOB. Always run an EDGAR TEST filing before LIVE. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

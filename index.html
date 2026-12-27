@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>X17A5XML Local — SEC Form X-17A-5 Part III XML Compiler</title>
+  <meta name="description" content="Compile multi-BD SEC Form X-17A-5 Part III XML v10 (Rel 26.1) from CSV offline. Rule 17a-5(e)(3) exhibit split, 3-XSD checks &amp; redacted A4 PDF.">
+  <link rel="canonical" href="https://x17a5xml.deepfundai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="X17A5XML Local — SEC Form X-17A-5 Part III XML Compiler">
+  <meta property="og:description" content="Browser-local SEC EDGAR Form X-17A-5 Part III XML v10 (Release 26.1) multi-BD CSV compiler, Rule 17a-5(e)(3) exhibit split &amp; redacted A4 audit PDF.">
+  <meta property="og:url" content="https://x17a5xml.deepfundai.com/">
+  <meta property="og:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='16' fill='%23ffffff'%3E17A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles-base.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">17A5</span>
+        <span>X17A5XML Local</span>
+        <span class="brand-sub">v1.0.1 · SEC v10 / Rel 26.1</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="pill pill-desktop" id="specPill">100% Browser-Local · connect-src 'none'</span>
+        <span class="pill pill-warn" id="statusPill">DIRTY · LOCKED</span>
+        <button type="button" class="btn btn-sm" id="btnPricing">Pricing ($49 / $69)</button>
+        <button type="button" class="btn btn-sm btn-danger" id="btnClearRam">Clear RAM</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>SEC Form X-17A-5 Part III XML v10 Offline Workbench (EDGAR Release 26.1 · 3-XSD)</h1>
+        <p>Zero-upload Multi-BD CSV batch compiler, Rule 17a-5(e)(3) Public vs. Confidential Base64 exhibit packager, 3-XSD validator &amp; redacted A4 audit PDF for PCAOB CPA audit firms, FinOp consultants, and broker-dealer compliance teams.</p>
+      </div>
+    </section>
+
+    <div class="disclaimer-banner" role="note">
+      UNOFFICIAL INDEPENDENT UTILITY — Not affiliated with, endorsed by, or operated by the U.S. SEC, EDGAR, FINRA, or PCAOB. Zero client statements, CIK/CCC credentials, or confidential schedules leave browser RAM. Always run an EDGAR TEST submission before LIVE filing.
+    </div>
+    <div class="scope-banner" role="note">
+      <strong>Honest SEC OnlineForms Comparison:</strong> Single broker-dealers can file one report interactively for free via SEC EDGAR OnlineForms. <strong>X17A5XML Local</strong> is built for multi-BD CPA season batch CSV compilation, offline Rule 17a-5(e)(3) Public vs. Confidential exhibit preflight, catching official SEC PDF §4.6/§4.7 errata, and CCC-masked A4 workpapers. Off-XML tracking fields (Client Ref, CRD, PCAOB ID) remain in audit outputs only and are strictly excluded from EDGAR XML.
+    </div>
+
+    <section class="profile-bar" aria-label="Preset and quick validation controls">
+      <div class="profile-bar-left">
+        <div class="profile-control">
+          <label for="presetSelect">Compliant Preset:</label>
+          <select id="presetSelect" aria-label="Select built-in compliant synthetic preset"></select>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnLoadPreset">Load Preset</button>
+        <button type="button" class="btn btn-sm" id="btnDownloadTemplateTop">Download Multi-BD CSV Template</button>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="btnValidateTop">Validate Batch &amp; Auto-Rescue</button>
+      </div>
+    </section>
+
+    <div id="globalNotice" class="notice" hidden></div>
+
+    <nav class="tabs" role="tablist" aria-label="Workbench sections">
+      <button type="button" class="tab-btn active" id="tabBtnBatch" role="tab" aria-selected="true" data-tab="batch">1. Multi-BD CSV &amp; Filer Roster</button>
+      <button type="button" class="tab-btn" id="tabBtnFiling" role="tab" aria-selected="false" data-tab="filing">2. Facing Page, Oath &amp; 17a-5(e)(3) Exhibits</button>
+      <button type="button" class="tab-btn" id="tabBtnAudit" role="tab" aria-selected="false" data-tab="audit">3. 3-XSD Preflight, XML/ZIP &amp; A4 PDF</button>
+    </nav>
+
+    <section id="panelBatch" role="tabpanel" aria-labelledby="tabBtnBatch"></section>
+    <section id="panelFiling" role="tabpanel" aria-labelledby="tabBtnFiling" hidden></section>
+    <section id="panelAudit" role="tabpanel" aria-labelledby="tabBtnAudit" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="./pcaob-cpa-x17a5-batch-csv-to-xml/">PCAOB CPA Batch CSV Guide</a>
+        <a href="./rule-17a-5-e3-public-vs-confidential-split/">Rule 17a-5(e)(3) Public vs Confidential</a>
+        <a href="./x17a5-oath-affirmation-notarization-release-26-1/">Oath &amp; Release 26.1 Notary Guide</a>
+        <a href="./x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Validation Errors &amp; Errata</a>
+        <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a>
+        <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a>
+      </div>
+      <div>X17A5XML Local v1.0.1 · 100% browser-local static workbench · Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Free preview mode ($0 collected online).</div>
+      <div>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="pricingModal" role="dialog" aria-modal="true" aria-labelledby="pricingTitle" hidden>
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="pricingTitle">X17A5XML Local — Transparent Licensing (Free Preview Active)</h2>
+        <button type="button" class="btn btn-sm" id="btnClosePricing" aria-label="Close pricing dialog">Close (Esc)</button>
+      </div>
+      <div class="notice notice-ok" id="pricingModeBanner">
+        Current launch phase: <strong>Free Preview (v1.0.1)</strong>. All offline Multi-BD CSV batch compilation, Rule 17a-5(e)(3) exhibit preflight, 3-XSD checks, ZIP export, and redacted A4 audit PDFs are unlocked locally with $0 payment collection.
+      </div>
+      <div class="pricing-grid" id="pricingGrid">
+        <div class="price-tier">
+          <h4>Solo Broker-Dealer</h4>
+          <div class="price-num">$49</div>
+          <ul>
+            <li>One-time browser-local license for individual SEC broker-dealers / SBSDs</li>
+            <li>Covers X-17A-5 Annual &amp; X-17A-5/A Amendment (Version 10 / Rel 26.1)</li>
+            <li>100% browser RAM execution (connect-src 'none'), CCC masked ********</li>
+          </ul>
+        </div>
+        <div class="price-tier">
+          <h4>PCAOB CPA Firm Batch</h4>
+          <div class="price-num">$69</div>
+          <ul>
+            <li>One-time flat license for unlimited broker-dealer clients per audit season</li>
+            <li>Multi-BD CSV batch-to-ZIP compiler + Rule 17a-5(e)(3) exhibit split audit</li>
+            <li>Redacted A4 vector workpaper PDFs &amp; official SEC PDF errata guardrails</li>
+          </ul>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="btn btn-primary" id="btnInquiryMailto" href="mailto:support@deepfundai.com?subject=X17A5XML%20Local%20v1.0.1%20License%20Inquiry">Email License Inquiry</a>
+        <button type="button" class="btn" id="btnCopyInquiry">Copy License Inquiry Template</button>
+      </div>
+      <p class="field-hint" id="copyInquiryStatus"></p>
+      <div class="disclaimer-box" id="pricingDisclaimer">
+        Independent offline utility — not affiliated with SEC, EDGAR, FINRA, or PCAOB. Online checkout is disabled during Free Preview. Press <strong>Escape</strong> to close.<br>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.
+      </div>
+    </div>
+  </div>
+
+  <script src="./checkout-config.js"></script>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

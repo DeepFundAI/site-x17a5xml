@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>SEC Form X-17A-5 Part III 3-XSD Errors &amp; Suspension Fix</title>
+  <meta name="description" content="Fix SEC EDGAR Form X-17A-5 v10 XML suspension errors: XSD enum typos, MM-DD-YYYY dates, 8-char CCC, confirming008CopyNumber, and 32-char filenames.">
+  <link rel="canonical" href="https://x17a5xml.deepfundai.com/x17a5-3-xsd-validation-errors-troubleshooting/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SEC Form X-17A-5 Part III 3-XSD Errors &amp; Suspension Fix">
+  <meta property="og:description" content="Fix SEC EDGAR Form X-17A-5 v10 XML suspension errors: XSD enum typos, MM-DD-YYYY dates, 8-char CCC, confirming008CopyNumber, and 32-char filenames.">
+  <meta property="og:url" content="https://x17a5xml.deepfundai.com/x17a5-3-xsd-validation-errors-troubleshooting/">
+  <meta property="og:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SEC Form X-17A-5 Part III 3-XSD Errors &amp; Suspension Fix">
+  <meta name="twitter:description" content="Fix SEC EDGAR Form X-17A-5 v10 XML suspension errors: XSD enum typos, MM-DD-YYYY dates, 8-char CCC, confirming008CopyNumber, and 32-char filenames.">
+  <meta name="twitter:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='16' fill='%23ffffff'%3E17A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">17A5</span><span>X17A5XML Local</span><span class="brand-sub">SEC v10 / Rel 26.1</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../pcaob-cpa-x17a5-batch-csv-to-xml/">Batch CSV Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with the U.S. SEC, EDGAR, FINRA, or PCAOB. Schema validation alone does not catch every EDGAR business rule; always run an EDGAR TEST submission before LIVE filing.
+    </div>
+
+    <section class="seo-hero">
+      <h1>SEC Form X-17A-5 Part III 3-XSD Errors &amp; Suspension Troubleshooting</h1>
+      <p>EDGAR Table 6-1 suspends Form X-17A-5 submissions for strict sequence violations, stylesheet processing instructions, invalid choice-list strings, and date/credential defects. Here are the top traps caught before EDGAR upload.</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Top SEC X-17A-5 Version 10 Suspension Traps (Including PDF Errata)</h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>EDGAR Suspension Cause</th><th>Why Filings Fail</th><th>Exact XSD v10 Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>accountantType</code> Choice List</td><td>PDF §4.7 prints a stale phrase with trailing period</td><td>Use exact XSD enum: <code>Certified Public Accountant not resident in United States or any of its possessions</code></td></tr>
+          <tr><td><code>subTypeOfSDRegistrant</code></td><td>PDF §4.6 appends a period rejected by XSD</td><td>Omit period: <code>Filing pursuant to a Commission substituted compliance order</code></td></tr>
+          <tr><td><code>periodBegin</code> / <code>periodEnd</code> / <code>signDate</code></td><td>Excel exports <code>YYYY-MM-DD</code> or slashes</td><td>Format strictly as <code>MM-DD-YYYY</code>; never emit blank date tags</td></tr>
+          <tr><td><code>filerCcc</code> &amp; <code>filerCik</code></td><td>8 spaces or Excel stripping leading CIK zeros</td><td>Pad CIK to 10 digits; enforce 8 non-whitespace chars (<code>/^\S{8}$/</code>)</td></tr>
+          <tr><td><code>amendmentDescription</code> on <code>X-17A-5</code></td><td>Field is <code>NA</code> on initial annual filings</td><td>Only emit <code>amendmentDescription</code> (&le;1,000 chars) on <code>X-17A-5/A</code></td></tr>
+          <tr><td><code>&lt;?xml-stylesheet?&gt;</code> PI</td><td>Copying XSLT preview headers into XML</td><td>Strip all XML processing instructions — EDGAR suspends immediately</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Confirming Copy File Numbers &amp; Character Hygiene</h2>
+      <ul>
+        <li><strong><code>confirming008CopyNumber</code> &amp; <code>confirming026CopyNumber</code></strong>: Conditionally mandatory (<code>m#1</code>) when <code>confirmingCopyFlag</code> is <code>true</code> (max 17 chars, e.g., broker-dealer <code>8-XXXXX</code> or SBSD <code>26-XXXXX</code> file numbers).</li>
+        <li><strong>Smart Quotes &amp; XML Escaping</strong>: Curly quotes and em-dashes pasted from Word/Excel violate ASCII hygiene; special characters (<code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&quot;</code>) must be XML-escaped, and residual non-ASCII characters should be blocked before export.</li>
+        <li><strong><code>brokerDealerName</code> Override Note</strong>: EDGAR marks <code>brokerDealerName</code> as <code>o#</code> (overwritten from EDGAR master CIK data with a WARNING if mismatched) even though <code>minOccurs="1"</code> requires a non-empty value in the XSD.</li>
+      </ul>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Run 3-XSD Offline Preflight</a>
+        <a class="btn btn-secondary" href="../rule-17a-5-e3-public-vs-confidential-split/">Public vs Confidential Rules</a>
+        <a class="btn btn-secondary" href="../x17a5-oath-affirmation-notarization-release-26-1/">Oath &amp; Release 26.1 Rules</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline SEC Utilities">
+      <h2>Related Offline SEC EDGAR Utilities</h2>
+      <p>Explore sister browser-local SEC compliance tools: <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a> (Form 24F-2NT) and <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a> (Form N-PX).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">X17A5XML Workbench</a>
+      <a href="../pcaob-cpa-x17a5-batch-csv-to-xml/">Batch CSV Guide</a>
+      <a href="../rule-17a-5-e3-public-vs-confidential-split/">Public vs Confidential</a>
+      <a href="../x17a5-oath-affirmation-notarization-release-26-1/">Oath &amp; Release 26.1</a>
+      <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a>
+      <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with SEC, EDGAR, FINRA, or PCAOB. Always run an EDGAR TEST filing before LIVE. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

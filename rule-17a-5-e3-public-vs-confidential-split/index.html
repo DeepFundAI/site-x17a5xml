@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Rule 17a-5(e)(3) Public vs. Confidential X-17A-5 XML Map</title>
+  <meta name="description" content="Split public Statement of Financial Condition PDFs from confidential net capital schedules in Form X-17A-5 Part III XML v10 under Rule 17a-5(e)(3).">
+  <link rel="canonical" href="https://x17a5xml.deepfundai.com/rule-17a-5-e3-public-vs-confidential-split/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rule 17a-5(e)(3) Public vs. Confidential X-17A-5 XML Map">
+  <meta property="og:description" content="Split public Statement of Financial Condition PDFs from confidential net capital schedules in Form X-17A-5 Part III XML v10 under Rule 17a-5(e)(3).">
+  <meta property="og:url" content="https://x17a5xml.deepfundai.com/rule-17a-5-e3-public-vs-confidential-split/">
+  <meta property="og:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rule 17a-5(e)(3) Public vs. Confidential X-17A-5 XML Map">
+  <meta name="twitter:description" content="Split public Statement of Financial Condition PDFs from confidential net capital schedules in Form X-17A-5 Part III XML v10 under Rule 17a-5(e)(3).">
+  <meta name="twitter:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='16' fill='%23ffffff'%3E17A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">17A5</span><span>X17A5XML Local</span><span class="brand-sub">SEC v10 / Rel 26.1</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../pcaob-cpa-x17a5-batch-csv-to-xml/">Batch CSV Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with the U.S. SEC, EDGAR, FINRA, or PCAOB. Mis-tagging a confidential broker-dealer net capital schedule with <code>&lt;ns1:confidentiality&gt;false&lt;/ns1:confidentiality&gt;</code> exposes it publicly on EDGAR; always audit the split offline and verify in EDGAR TEST first.
+    </div>
+
+    <section class="seo-hero">
+      <h1>Rule 17a-5(e)(3) Public vs. Confidential Attachment Split in X-17A-5 XML</h1>
+      <p>Under <strong>Exchange Act Rule 17a-5(e)(3)</strong>, broker-dealers must separate the public Statement of Financial Condition from confidential income, cash flow, net capital, and compliance/exemption schedules inside <code>&lt;documents&gt;</code> (<code>ns1:CONFIDENTIAL_DOCUMENTS_TYPE</code>).</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Public vs. Confidential <code>&lt;ns1:document&gt;</code> Tagging Matrix</h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>Audit Package Component</th><th><code>conformedDocumentType</code></th><th><code>&lt;ns1:confidentiality&gt;</code></th><th>EDGAR Dissemination</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Facing Page + Statement of Financial Condition + PCAOB Report</td><td><code>FULL</code></td><td><code>false</code></td><td>Publicly disseminated on EDGAR</td></tr>
+          <tr><td>Full Bound Financial Report (Income, Equity, Cash Flows, Footnotes)</td><td><code>FULL</code></td><td><code>true</code></td><td>Withheld as confidential (SEC/FINRA only)</td></tr>
+          <tr><td>Net Capital (Rule 15c3-1) &amp; Customer Reserve (Rule 15c3-3) Schedules</td><td><code>FULL</code></td><td><code>true</code></td><td>Withheld as confidential</td></tr>
+          <tr><td>Compliance / Exemption Report &amp; PCAOB Review/Examination Report</td><td><code>FULL</code></td><td><code>true</code></td><td>Withheld as confidential</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. EDGAR Attachment Rules That Trigger Suspension</h2>
+      <ul>
+        <li><strong>Sole Allowed <code>conformedDocumentType</code></strong>: In <code>eis_Form_17A_Filer.xsd</code> / Version 10 §4.8, every attachment inside <code>&lt;documents&gt;</code> uses <code>FULL</code>; setting custom labels like <code>STMTFC</code> or <code>CONFIDENTIAL</code> causes an immediate schema rejection.</li>
+        <li><strong>Strict 32-Character <code>conformedName</code></strong>: Must begin with a lowercase letter, stay &le;32 characters including extension (<code>.pdf</code>, <code>.txt</code>, <code>.htm</code>, or <code>.xml</code>), contain no spaces or uppercase letters, and use at most one underscore, one hyphen, and one period.</li>
+        <li><strong>MIME Base64 Payload</strong>: <code>&lt;ns1:contents&gt;</code> holds standard Base64-encoded document bytes. Keeping preflight 100% browser-local (<code>CSP: connect-src 'none'</code>) guarantees unpublished financial statements never touch external servers.</li>
+      </ul>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Audit Attachment Split Offline</a>
+        <a class="btn btn-secondary" href="../x17a5-oath-affirmation-notarization-release-26-1/">Oath &amp; Release 26.1 Guide</a>
+        <a class="btn btn-secondary" href="../x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Error Guide</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline SEC Utilities">
+      <h2>Related Offline SEC EDGAR Utilities</h2>
+      <p>Explore sister browser-local SEC compliance tools: <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a> (Form 24F-2NT) and <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a> (Form N-PX).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">X17A5XML Workbench</a>
+      <a href="../pcaob-cpa-x17a5-batch-csv-to-xml/">Batch CSV Guide</a>
+      <a href="../x17a5-oath-affirmation-notarization-release-26-1/">Oath &amp; Release 26.1</a>
+      <a href="../x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Errors</a>
+      <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a>
+      <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with SEC, EDGAR, FINRA, or PCAOB. Always run an EDGAR TEST filing before LIVE. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>

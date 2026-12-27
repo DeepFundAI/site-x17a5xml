@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PCAOB CPA Form X-17A-5 Batch CSV to XML v10 Build Guide</title>
+  <meta name="description" content="Compile multiple broker-dealer Form X-17A-5 Part III XML v10 filings from CSV locally for PCAOB CPA firms, vs. single-BD SEC OnlineForms web entry.">
+  <link rel="canonical" href="https://x17a5xml.deepfundai.com/pcaob-cpa-x17a5-batch-csv-to-xml/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PCAOB CPA Form X-17A-5 Batch CSV to XML v10 Build Guide">
+  <meta property="og:description" content="Compile multiple broker-dealer Form X-17A-5 Part III XML v10 filings from CSV locally for PCAOB CPA firms, vs. single-BD SEC OnlineForms web entry.">
+  <meta property="og:url" content="https://x17a5xml.deepfundai.com/pcaob-cpa-x17a5-batch-csv-to-xml/">
+  <meta property="og:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PCAOB CPA Form X-17A-5 Batch CSV to XML v10 Build Guide">
+  <meta name="twitter:description" content="Compile multiple broker-dealer Form X-17A-5 Part III XML v10 filings from CSV locally for PCAOB CPA firms, vs. single-BD SEC OnlineForms web entry.">
+  <meta name="twitter:image" content="https://x17a5xml.deepfundai.com/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d6e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='900' font-size='16' fill='%23ffffff'%3E17A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles-base.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="../"><span class="brand-mark">17A5</span><span>X17A5XML Local</span><span class="brand-sub">SEC v10 / Rel 26.1</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="btn btn-primary" href="../">Open Workbench</a>
+        <a class="btn btn-secondary" href="../rule-17a-5-e3-public-vs-confidential-split/">Public vs Confidential</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-main">
+    <div class="callout-box" role="note">
+      Independent offline utility — not affiliated with, endorsed by, or operated by the U.S. SEC, EDGAR, FINRA, or PCAOB. Single broker-dealers may file one report at a time for free via SEC EDGAR OnlineForms; this workbench is built for offline multi-BD CSV batch compilation and preflight. Always run an EDGAR TEST submission before LIVE filing.
+    </div>
+
+    <section class="seo-hero">
+      <h1>PCAOB CPA Form X-17A-5 Part III Batch CSV to XML v10 Guide</h1>
+      <p>During the 60-day post-FYE broker-dealer annual audit crunch, PCAOB-registered CPA firms and multi-BD FinOp consultants compile dozens of <strong>SEC EDGAR Form X-17A-5 Part III XML Technical Specification Version 10 (March 2026 · EDGAR Release 26.1)</strong> packages locally inside browser RAM under <code>CSP: connect-src 'none'</code>.</p>
+    </section>
+
+    <article class="seo-card">
+      <h2>1. Honest Comparison: SEC EDGAR OnlineForms vs. Offline CSV Batch</h2>
+      <table class="seo-table">
+        <thead>
+          <tr><th>Workflow Dimension</th><th>SEC EDGAR OnlineForms ($0)</th><th>X17A5XML Local (Offline Browser)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Single Broker-Dealer Filing</td><td>Free official interactive web form per CIK</td><td>Offline preflight + CCC-masked A4 workpaper PDF</td></tr>
+          <tr><td>Multi-BD PCAOB CPA Season</td><td>Manual re-entry &amp; session login per client</td><td>One multi-BD CSV roster compiled into per-client v10 XMLs</td></tr>
+          <tr><td>Rule 17a-5(e)(3) Split Audit</td><td>Manual checkbox per upload inside EDGAR</td><td>Pre-login Public vs. Confidential matrix &amp; 32-char filename check</td></tr>
+          <tr><td>Data Privacy &amp; Retention</td><td>Uploaded directly to SEC portal</td><td>Zero cloud uploads (<code>connect-src 'none'</code>), CCC masked <code>********</code></td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Official 3-XSD Structure &amp; CSV Column Mapping</h2>
+      <p>The Version 10 taxonomy pairs three schemas — <code>eis_Form_17A_Filer.xsd</code> (<code>http://www.sec.gov/edgar/seventeenafiler</code>), <code>eis_Common.xsd</code> (<code>ns1:</code>), and <code>eis_stateCodes.xsd</code> (<code>ns2:</code>) — across two submission types: <code>X-17A-5</code> and <code>X-17A-5/A</code>.</p>
+      <ul>
+        <li><strong><code>&lt;headerData&gt;</code></strong>: Maps <code>submissionType</code>, 10-digit <code>filerCik</code>, 8-char non-space <code>filerCcc</code>, optional <code>confirming008CopyNumber</code> (<code>8-</code> BD file no.) or <code>confirming026CopyNumber</code> (<code>26-</code> SBSD/MSBSP file no.), <code>liveTestFlag</code> (<code>TEST</code>/<code>LIVE</code>), flags, contact, and up to 3 <code>notificationEmail</code> rows.</li>
+        <li><strong><code>&lt;formData&gt;</code></strong>: Maps <code>periodBegin</code>/<code>periodEnd</code> (<code>MM-DD-YYYY</code>), <code>typeOfRegistrant</code>, <code>materialWeakness</code> (<code>Y</code>/<code>N</code>), optional <code>amendmentDescription</code> (<code>X-17A-5/A</code> only), <code>registrantIdentification</code>, <code>accountantIdentification</code>, and conditional <code>&lt;oathSignature&gt;</code>.</li>
+        <li><strong><code>&lt;documents&gt;</code></strong>: Lists each <code>&lt;ns1:document&gt;</code> with <code>conformedName</code> (&le;32 chars), <code>conformedDocumentType</code> (<code>FULL</code>), Base64 <code>contents</code>, and <code>confidentiality</code> (<code>true</code>/<code>false</code>).</li>
+      </ul>
+
+      <div class="cta-box">
+        <a class="btn btn-primary" href="../">Open X17A5XML Local Workbench</a>
+        <a class="btn btn-secondary" href="../rule-17a-5-e3-public-vs-confidential-split/">Rule 17a-5(e)(3) Split Guide</a>
+        <a class="btn btn-secondary" href="../x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Suspension Errors</a>
+      </div>
+    </article>
+
+    <aside class="matrix-card" aria-label="Related Offline SEC Utilities">
+      <h2>Related Offline SEC EDGAR Utilities</h2>
+      <p>Need offline XML preflight for other SEC filings? Try <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a> (Form 24F-2NT v2.2) or <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a> (Form N-PX v3.1).</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="site-nav" aria-label="Footer navigation">
+      <a href="../">X17A5XML Workbench</a>
+      <a href="../rule-17a-5-e3-public-vs-confidential-split/">Public vs Confidential</a>
+      <a href="../x17a5-oath-affirmation-notarization-release-26-1/">Oath &amp; Release 26.1</a>
+      <a href="../x17a5-3-xsd-validation-errors-troubleshooting/">3-XSD Errors</a>
+      <a href="https://edgar24f2.deepfundai.com/" rel="noopener noreferrer">EDGAR24F2 Local</a>
+      <a href="https://npxsheet.deepfundai.com/" rel="noopener noreferrer">NPXSheet Local</a>
+    </nav>
+    <p>Independent offline utility — not affiliated with SEC, EDGAR, FINRA, or PCAOB. Always run an EDGAR TEST filing before LIVE. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    <p>© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, redistribution, or republication is prohibited.</p>
+  </footer>
+</body>
+</html>
